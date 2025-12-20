@@ -124,30 +124,30 @@ export default function RootLayout({ children }) {
 ```
 
 ## API Reference
-**init(apiKey, options?)**
+#### **init(apiKey, options?)**
 Initializes the SDK instance.
 
-**apiKey**	 string	    Required. Your project's unique identifier.
-**options**	 object	    Optional configuration settings.
+* **apiKey**	 string	    Required. Your project's unique identifier.
+* **options**	 object	    Optional configuration settings.
 
 ### Options Object:
 * **debug** (boolean): If true, logs all events and errors to the browser console. Default: false.
 * **endpoint** (string): Overrides the default API URL. Useful for local testing or proxying events.
 
-**identify(userId)**
+#### **identify(userId)**
 Links the current session to a specific user ID.
-Parameter	    Type	    Description
-**userId**   string	    Required. The unique ID of the user from your database.
+
+* **userId**   string	    Required. The unique ID of the user from your database.
 
 
-**track(eventName, properties?)**
+#### **track(eventName, properties?)**
 Sends a custom event to the analytics server.
 
-**eventName**    string     Required. The name of the event (e.g., "signup_clicked").
-**properties**   object     Optional key-value pairs of metadata (e.g., { price: 100 }).
+* **eventName**    string     Required. The name of the event (e.g., "signup_clicked").
+* **properties**   object     Optional key-value pairs of metadata (e.g., { price: 100 }).
 
 
-**startPageTracking(options?)**
+#### **startPageTracking(options?)**
 Enables automatic tracking of page views on route changes.
 ### Options Object:
 * **trackReferrer** (boolean): Capture where the user came from. Default: **true**.
