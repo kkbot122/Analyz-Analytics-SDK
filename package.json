@@ -1,6 +1,6 @@
 {
   "name": "@analyz-product-analytics/analytics-sdk",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "A lightweight, developer-friendly analytics SDK",
   "main": "dist/core.js",
   "types": "dist/core.d.ts",
