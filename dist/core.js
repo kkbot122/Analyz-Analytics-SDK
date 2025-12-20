@@ -15,9 +15,13 @@ exports.identify = identify;
 exports.track = track;
 exports.startPageTracking = startPageTracking;
 exports.processQueuedPageTracking = processQueuedPageTracking;
+// -------------------- CONSTANTS --------------------
+// 👇 REPLACE THIS with your actual Vercel/Production URL
+const DEFAULT_ENDPOINT = "https://analyz-product-analytics.vercel.app/api/events";
 // -------------------- STATE --------------------
 let apiKey = null;
-let endpoint = "/api/events";
+let endpoint = DEFAULT_ENDPOINT; // Defaults to production URL
+let debugMode = false; // Track debug state
 let userId = null;
 let isInitialized = false;
 // -------------------- UTILS --------------------
@@ -28,8 +32,8 @@ function generateUUID() {
     if (typeof crypto !== "undefined" && crypto.randomUUID) {
         return crypto.randomUUID();
     }
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-        var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+        var r = (Math.random() * 16) | 0, v = c == "x" ? r : (r & 0x3) | 0x8;
         return v.toString(16);
     });
 }
@@ -72,8 +76,13 @@ function init(key, options) {
     if (typeof window === "undefined")
         return;
     apiKey = key;
+    // If user provides an endpoint (e.g. localhost), use it. Otherwise use default production.
     if (options === null || options === void 0 ? void 0 : options.endpoint) {
         endpoint = options.endpoint;
+    }
+    if (options === null || options === void 0 ? void 0 : options.debug) {
+        debugMode = true;
+        console.log(`[Analyz SDK] Initialized. Endpoint: ${endpoint}`);
     }
     isInitialized = true;
     window.__analytics_sdk_initialized = true;
@@ -82,6 +91,8 @@ function init(key, options) {
 }
 function identify(id) {
     userId = id;
+    if (debugMode)
+        console.log(`[Analyz SDK] Identified user: ${id}`);
 }
 // -------------------- TRACK --------------------
 function track(eventName, properties) {
@@ -89,7 +100,8 @@ function track(eventName, properties) {
         if (typeof window === "undefined")
             return;
         if (!apiKey || !isInitialized) {
-            console.warn("[Analytics] Track called before init or missing API key");
+            if (debugMode)
+                console.warn("[Analyz SDK] Track called before init or missing API key");
             return;
         }
         const payload = {
@@ -107,8 +119,11 @@ function track(eventName, properties) {
                 screen_width: window.screen.width,
                 screen_height: window.screen.height,
                 language: navigator.language,
-            }
+            },
         };
+        if (debugMode) {
+            console.log(`[Analyz SDK] Tracking event: ${eventName}`, payload);
+        }
         try {
             yield fetch(endpoint, {
                 method: "POST",
@@ -118,7 +133,8 @@ function track(eventName, properties) {
             });
         }
         catch (err) {
-            // Silent fail (analytics should never break the app)
+            if (debugMode)
+                console.error("[Analyz SDK] Failed to send event", err);
         }
     });
 }
