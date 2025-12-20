@@ -46,10 +46,12 @@ import { startPageTracking } from '@analyz-product-analytics/analytics-sdk';
 
 // Starts tracking initial page load + all future navigation
 startPageTracking();
-Usage Guide
-Identifying Users
-When a user logs in, identify them to link their anonymous session to their actual user ID.
 ```
+
+## Usage Guide
+### Identifying Users
+When a user logs in, identify them to link their anonymous session to their actual user ID.
+
 
 ```JavaScript
 
@@ -57,9 +59,11 @@ import { identify } from '@analyz-product-analytics/analytics-sdk';
 
 // Call this after successful login
 identify('user_12345');
-Tracking Custom Events
+```
+
+### Tracking Custom Events
 Track specific user interactions like button clicks, form submissions, or errors.
-``` 
+ 
 
 ```JavaScript
 
@@ -75,10 +79,12 @@ track('purchase_completed', {
   currency: 'USD',
   plan: 'premium'
 });
-Integration Examples
-Next.js (App Router)
-Create a client component to handle initialization (e.g., components/AnalyticsProvider.tsx).
 ```
+
+## Integration Examples
+### Next.js (App Router)
+Create a client component to handle initialization (e.g., components/AnalyticsProvider.tsx).
+
 
 ```TypeScript
 
@@ -98,8 +104,8 @@ export function AnalyticsProvider() {
 
   return null;
 }
-Then add it to your app/layout.tsx:
 ```
+Then add it to your app/layout.tsx:
 
 ```TypeScript
 
@@ -115,30 +121,34 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-API Reference
-init(apiKey: string, options?: InitOptions)
-Initializes the SDK.
 ```
-* **apiKey**: Your project's unique identifier.
 
-* **options**:
+## API Reference
+**init(apiKey, options?)**
+Initializes the SDK instance.
 
+**apiKey**	 string	    Required. Your project's unique identifier.
+**options**	 object	    Optional configuration settings.
 
-* identify(userId: string)
+### Options Object:
+* **debug** (boolean): If true, logs all events and errors to the browser console. Default: false.
+* **endpoint** (string): Overrides the default API URL. Useful for local testing or proxying events.
+
+**identify(userId)**
 Links the current session to a specific user ID.
+Parameter	    Type	    Description
+**userId**   string	    Required. The unique ID of the user from your database.
 
-* track(eventName: string, properties?: object)
-Sends a custom event.
 
-* eventName: Name of the event (e.g., "signup").
+**track(eventName, properties?)**
+Sends a custom event to the analytics server.
 
-* properties: Key-value pairs of metadata.
+**eventName**    string     Required. The name of the event (e.g., "signup_clicked").
+**properties**   object     Optional key-value pairs of metadata (e.g., { price: 100 }).
 
-* startPageTracking(options?: PageTrackingOptions)
+
+**startPageTracking(options?)**
 Enables automatic tracking of page views on route changes.
-
-* **options**:
-
-* trackReferrer (default: true): Capture where the user came from.
-
-* trackTitle (default: true): Capture the document title.
+### Options Object:
+* **trackReferrer** (boolean): Capture where the user came from. Default: **true**.
+* **trackTitle** (boolean): Capture the document title. Default: **true**.
